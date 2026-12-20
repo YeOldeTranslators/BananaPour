@@ -36,7 +36,7 @@ static func git_commit_count() -> int:
 	return int(_exe_rev_list(["--count", "HEAD"]))
 
 static func git_commit_count_main_branch() -> int:
-	var branch: String = ProjectSettings.get_setting("moonflow/version/main_branch", "stable")
+	var branch: String = ProjectSettings.get_setting("bananapour/version/main_branch", "stable")
 	return int(_exe_rev_list(["--count", branch]))
 
 static func git_commit_ahead_count() -> int:

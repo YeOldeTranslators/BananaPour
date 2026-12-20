@@ -30,6 +30,26 @@ public partial class MsbtFileListButton : DoubleClickButton
 
 		if (box.IsInsideTree())
 			FocusNeighborLeft = box.GetPath();
+    }    
+    public void InitFolderedButton(SarcFile file, string key, Container box, WorldInfo world, string activeLanguage)
+    {
+        FileArchive = file;
+        FileKey = key;
+
+        ToggleMode = true;
+		Name = key;
+
+		string[] buttonText = key.Split(new[] { '/', '\\' }, StringSplitOptions.RemoveEmptyEntries);
+		Text = buttonText[buttonText.Length-1];
+		Alignment = HorizontalAlignment.Left;
+        UpdateFileButtonModulation(activeLanguage);
+
+        TooltipText = file.Name;
+		if (world != null)
+			TooltipText += '\n' + world.Display;
+
+		if (box.IsInsideTree())
+			FocusNeighborLeft = box.GetPath();
     }
 
     public void UpdateFileButtonModulation(string activeLanguage)

@@ -95,7 +95,7 @@ public class ProjectDatabaseHolder
 
     private void SetupWorldDisplayNames()
     {
-        var sarc = MsbtArchives.SystemMessage;
+        var sarc = MsbtArchives.MessageArchive;
 
         // Use base factory for faster speed
         var msbt = sarc.GetFileMSBT("StageName.msbt", new MsbtElementFactory());

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using FluentFTP.Helpers;
 using Godot;
 
 using Nindot;
@@ -16,9 +15,7 @@ public partial class ProjectLanguageHolder
     public string LocalPath { get; private set; } = null;
     public string Path { get; private set; } = null;
 
-    public SarcFile SystemMessage = null;
-    public SarcFile StageMessage = null;
-    public SarcFile LayoutMessage = null;
+    public SarcFile MessageArchive = null;
 
     private IEnumerable<string> BaseRomfsMsbtFileList = [];
 
@@ -29,19 +26,17 @@ public partial class ProjectLanguageHolder
     public ProjectLanguageHolder(string projectPath, string lang)
     {
         // Create path to this set of sarc files
-        LocalPath = "LocalizedData/" + lang + "/MessageData/";
+        LocalPath = "Mals/";
         Path = projectPath + LocalPath;
 
-        // Ensure directory exists
+        // Ensure directory exis
         Directory.CreateDirectory(Path);
 
         // Init metadata
-        Metadata = new(Path + ".mfmeta");
+        Metadata = new(Path + ProjectLanguageMetaFile.FileExtension);
 
         // Init all archives from path
-        InitArchive(ref SystemMessage, Path + "SystemMessage.szs");
-        InitArchive(ref StageMessage, Path + "StageMessage.szs");
-        InitArchive(ref LayoutMessage, Path + "LayoutMessage.szs");
+        InitArchive(ref MessageArchive, Path + lang + ".Product.100.sarc.zs");
 
         InitProjectIconResolver();
 
@@ -79,6 +74,7 @@ public partial class ProjectLanguageHolder
 
     private void InitProjectIconResolver()
     {
+        /*
         const string style = "PadStyle.msbt";
         const string pair = "PadPair.msbt";
 
@@ -89,35 +85,23 @@ public partial class ProjectLanguageHolder
             throw new SarcFileException("SystemMessage missing key " + pair);
 
         ProjectIconResolver = ProjectIconResolver.FromPadStyleAndPadPair([.. byteStyle], [.. bytePair]);
+        */
     }
 
     #region Utility
 
     public void WriteArchives()
     {
-        SystemMessage.WriteArchive();
-        StageMessage.WriteArchive();
-        LayoutMessage.WriteArchive();
+        MessageArchive.WriteArchive();
     }
 
     public SarcFile GetArchiveByFileName(string name, bool throwOnInvalid = true)
     {
-        return name switch
-        {
-            "SystemMessage.szs" => SystemMessage,
-            "StageMessage.szs" => StageMessage,
-            "LayoutMessage.szs" => LayoutMessage,
-
-            "SystemMessage" => SystemMessage,
-            "StageMessage" => StageMessage,
-            "LayoutMessage" => LayoutMessage,
-
-            _ => throwOnInvalid ? throw new Exception("Unknown file name: " + name) : null,
-        };
+        return MessageArchive;
     }
     public SarcFile GetArchiveByFileNameFromBaseRomfsAccessor(string name)
     {
-        name = name.EnsurePostfix(".szs");
+        name = SarcArchiveName.EnsureArchiveExtension(name);
 
         // Access sarc from romfs accessor
         if (!RomfsAccessor.TryGetRomfsDirectory(out string romDir))
@@ -150,7 +134,7 @@ public partial class ProjectLanguageHolder
     }
     public bool IsMetadataOnDisk()
     {
-        return File.Exists(Path + ".mfmeta");
+        return File.Exists(Path + ProjectLanguageMetaFile.FileExtension);
     }
 
     #endregion

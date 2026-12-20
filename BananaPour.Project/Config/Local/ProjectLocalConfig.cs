@@ -11,6 +11,8 @@ public class ProjectLocalConfig : ProjectFileFormatBase<ProjectLocalConfigBucket
 {
     #region Init
 
+    public const string FileExtension = ".bplocal";
+
     public ProjectLocalConfig(string parentPath, ProjectConfig parent) : base("LCAL", CalculateLocalConfigPath(parentPath, parent, true)) {}
     protected override bool TryGetWriteData(out dynamic data)
     {
@@ -51,7 +53,7 @@ public class ProjectLocalConfig : ProjectFileFormatBase<ProjectLocalConfigBucket
             Directory.CreateDirectory(basePath);
 
         string fileName = CalculateFileName(parentPath, parent);
-        return basePath + fileName + ".mflocal";
+        return basePath + fileName + FileExtension;
     }
     private static string CalculateFileName(string parentPath, ProjectConfig parent)
     {

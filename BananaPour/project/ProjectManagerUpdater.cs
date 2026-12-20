@@ -5,11 +5,10 @@ public static partial class ProjectManager
     public static void UpdateMsbpProjectSources()
     {
         var lang = GetMSBTArchives();
-        var db = GetDB();
-        if (lang == null || db == null)
+        if (lang == null)
             return;
-        
-        GetMSBPHolder().ReloadProjectSources(lang, db);
+
+        GetMSBPHolder().ReloadProjectSources(lang);
     }
 
     public static void UpdateMsbtLabelCache()

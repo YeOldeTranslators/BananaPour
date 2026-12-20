@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Numerics;
 using System.Threading.Tasks;
-using AuroraLib.Compression.Algorithms;
 
 using Nindot;
 using Nindot.Al.StageData;
@@ -49,9 +48,7 @@ public static class CheckpointFlagDbGenerator
         using MemoryStream stream = new();
         sarc.Write(stream);
 
-        var yaz0 = new NindotYaz0();
-
-        var result = yaz0.Compress(stream);
+        var result = NindotZstd.Compress(stream);
         File.WriteAllBytes(path, [.. result]);
     }
 

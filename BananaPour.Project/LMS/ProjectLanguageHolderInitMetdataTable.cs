@@ -16,9 +16,7 @@ public partial class ProjectLanguageHolder
         if (Path == null || LocalPath == null)
             return;
 
-        BuildMetadataTableArchive(SystemMessage);
-        BuildMetadataTableArchive(StageMessage);
-        BuildMetadataTableArchive(LayoutMessage);
+        BuildMetadataTableArchive(MessageArchive);
 
         Metadata.WriteFile();
     }
@@ -39,6 +37,9 @@ public partial class ProjectLanguageHolder
 
         foreach (var source in file.Content.Keys)
         {
+            if (!source.EndsWith(".msbt"))
+                continue;
+            
             SarcMsbtFile projMsbt = file.GetFileMSBT(source, factory);
 
             // If the rom doesn't have this msbt file, use 1 arg function

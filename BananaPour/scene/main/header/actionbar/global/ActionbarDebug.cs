@@ -45,7 +45,21 @@ public partial class ActionbarDebug : ActionbarItemBase
 		AssignFunction((int)MenuIds.WRITE_TEXTURE2DMAP, OnPressedWriteTexture2dMap);
 		AssignFunction((int)MenuIds.FORCE_EXCEPTION, OnForceException);
 
+		// Grey out the entries whose features still read Odyssey's data layout
+		DisableItemIfUnported(MenuIds.OPEN_MSBP_TGG_VIEWER, PortedFeature.MessageTagLibrary);
+		DisableItemIfUnported(MenuIds.OPEN_EVENT_FLOW_GRAPH_PROTOTYPE, PortedFeature.EventFlow);
+		DisableItemIfUnported(MenuIds.OPEN_MAP2D_VIEWER, PortedFeature.MapTextures);
+		DisableItemIfUnported(MenuIds.WRITE_TEXTURE2DMAP, PortedFeature.MapTextures);
+
 		AboutToPopup += OnAboutToAppear;
+	}
+
+	private void DisableItemIfUnported(MenuIds id, PortedFeature feature)
+	{
+		if (PortStatus.IsAvailable(feature))
+			return;
+
+		SetItemDisabled(GetItemIndex((int)id), true);
 	}
 
 	private void OnAboutToAppear()

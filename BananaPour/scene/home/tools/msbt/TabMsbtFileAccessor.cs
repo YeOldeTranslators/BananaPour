@@ -35,8 +35,10 @@ public partial class TabMsbtFileAccessor : TabFileAccessorBase
 		var msbpDB = ProjectManager.GetMSBPHolder().GetRawMsbpFile().Project.Content;
 		var selectTarget = selection.Name.TrimSuffix(".msbt") + ".mstxt";
 
+		// Find returns null when the publish list has no entry for this file, which it never did
+		// with Odyssey's MSBP but does with a palette-only one
 		var result = msbpDB.Find(s => s.EndsWith(selectTarget));
-		DeleteButton.Disabled = result.Contains("/Reference/");
+		DeleteButton.Disabled = result != null && result.Contains("/Reference/");
 	}
 
 	protected override void OnCopyFile()

@@ -10,7 +10,7 @@ static var update_unix: int
 static var update_asset_download_url: String = ""
 static var update_asset_size: int = -1
 
-const setting_group: String = "moonflow/version/update_"
+const setting_group: String = "bananapour/version/update_"
 const api_token_path: String = "user://git_api_token"
 
 signal launch_update(download_url: String, byte_size: int)

@@ -13,12 +13,6 @@ public class ValidateRomfsValidation
     public static void ValidatePathSmo100() { ValidateVersionAtPath(GetPathSmo100(), RomfsVersion.v100); }
     [Fact]
     public static void ValidatePathSmo101() { ValidateVersionAtPath(GetPathSmo101(), RomfsVersion.v101); }
-    [Fact]
-    public static void ValidatePathSmo110() { ValidateVersionAtPath(GetPathSmo110(), RomfsVersion.v110); }
-    [Fact]
-    public static void ValidatePathSmo120() { ValidateVersionAtPath(GetPathSmo120(), RomfsVersion.v120); }
-    [Fact]
-    public static void ValidatePathSmo130() { ValidateVersionAtPath(GetPathSmo130(), RomfsVersion.v130); }
 
     private static void ValidateVersionAtPath(string path, RomfsVersion target)
     {

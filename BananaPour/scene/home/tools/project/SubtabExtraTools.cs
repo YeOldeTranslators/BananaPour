@@ -10,6 +10,18 @@ namespace BananaPour.Scene.Home;
 
 public partial class SubtabExtraTools : VBoxContainer
 {
+	public override void _Ready()
+	{
+		// The checkpoint database is generated out of the world database and the stage files, so
+		// the button has nothing to read from until both are ported
+		if (PortStatus.IsAvailable(PortedFeature.WorldDatabase))
+			return;
+
+		var button = GetNode<Button>("Button_CheckpointListTask");
+		button.Disabled = true;
+		button.TooltipText = PortStatus.UnavailableTooltipKey;
+	}
+
     private void OnGenerateDatabaseCheckpointFlag()
 	{
 		AsyncRunner.Run(GenerateDatabaseCheckpointFlag, AsyncDisplay.Type.GenerateCheckpointDb, "dbgen_checkpoint_flag");

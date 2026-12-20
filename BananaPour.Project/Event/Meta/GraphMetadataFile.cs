@@ -11,6 +11,7 @@ namespace BananaPour.Project;
 public class GraphMetadataFile : ProjectFileFormatBase<GraphMetaBucketCommon>
 {
     private const string PathBase = "EventData/.graph/";
+    public const string FileExtension = ".bpgraph";
     public const string EmbedGraphPath = "res://scene/editor/event/meta/embed/";
 
     public GraphMetadataFile(string path) : base("GRPH", path) { }
@@ -27,7 +28,7 @@ public class GraphMetadataFile : ProjectFileFormatBase<GraphMetaBucketCommon>
         if (File.Exists(path + fileName))
             return new GraphMetadataFile(path + fileName);
 
-        // Otherwise, lookup file in the embeded mfgraph directory
+        // Otherwise, lookup file in the embeded graph metadata directory
         var embedPath = EmbedGraphPath + fileName;
         if (Godot.ResourceLoader.Exists(embedPath))
         {
@@ -57,7 +58,7 @@ public class GraphMetadataFile : ProjectFileFormatBase<GraphMetaBucketCommon>
         var input = Encoding.UTF8.GetBytes(archive + file + "SALT_z8anMl1o");
 
         byte[] hashValue = MD5.HashData(input);
-        return BitConverter.ToString(hashValue).Replace("-", string.Empty) + ".mfgraph";
+        return BitConverter.ToString(hashValue).Replace("-", string.Empty) + FileExtension;
     }
 
     public static string GetPath(string archive, string file, string projectPath)

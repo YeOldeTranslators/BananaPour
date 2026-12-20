@@ -16,20 +16,33 @@ public class ProjectMessageStudioText : Dictionary<string, ProjectLanguageHolder
         GD.Print("Reading MSBT Archives...");
 
         // Create path to LocalizedData folder in project
-        Path = projectPath + "LocalizedData/";
+        Path = projectPath + "Mals/";
         Directory.CreateDirectory(Path);
 
         // Also create path to LocalizedData in the Romfs
         if (!RomfsAccessor.TryGetRomfsDirectory(out string romfsPath))
             throw new RomfsAccessException("RomfsAccessor does not have path");
 
-        romfsPath += "LocalizedData/";
+        romfsPath += "Mals/";
 
         // For each directory (excluding Common) in the romfs localized data, create a new ProjectMsbtArchives
-        var langPaths = Directory.GetDirectories(romfsPath);
-        var langs = langPaths.Select(s => s.Split(['/', '\\']).Last()).ToList();
-        langs.Remove("Common");
-
+        var langs = new List<string>();
+        langs.Add("EUde");
+        langs.Add("EUfr");
+        langs.Add("USfr");
+        langs.Add("EUes");
+        langs.Add("EUnl");
+        langs.Add("EUit");
+        langs.Add("USes");
+        langs.Add("USen");
+        langs.Add("EUen");
+        langs.Add("USpt");
+        langs.Add("EUru");
+        langs.Add("JPja");
+        langs.Add("TWzh");
+        langs.Add("KRko");
+        langs.Add("CNzh");
+        
         foreach (var lang in langs)
         {
             loadScene.LoadingUpdateProgress("LOAD_MSBT", lang);

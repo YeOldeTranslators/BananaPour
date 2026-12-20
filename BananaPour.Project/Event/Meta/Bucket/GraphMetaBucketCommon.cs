@@ -54,7 +54,7 @@ public class GraphMetaBucketCommon : IProjectFileFormatDataRoot
                 return item;
         }
 
-        // If name lookup failed, use name as uid to account for legacy mfgraph versions
+        // If name lookup failed, use name as uid to account for legacy graph metadata versions
         var backup = GetEntryPointByUid(name);
         if (backup != null)
         {

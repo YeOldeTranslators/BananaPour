@@ -85,8 +85,10 @@ public partial class TagWheelButton : Button
 				EmitSignal(SignalName.AddTag, [new TagWheelTagResult(new MsbtTagElementVoice())]);
 				return;
 			case ButtonTypes.Tag_String:
-				var msbp = ProjectManager.GetMSBPHolder().GetRawMsbpFile();
-				EmitSignal(SignalName.AddTag, [new TagWheelTagResult(new MsbtTagElementString(msbp, "ReplaceString"))]);
+				// STUB(msbp): this used to ask the project MSBP for the id behind "ReplaceString",
+				// which the placeholder has no tag tables to answer with. Uses the hardcoded id
+				// until Bananza's own tag table is written.
+				EmitSignal(SignalName.AddTag, [new TagWheelTagResult(new MsbtTagElementString(TagNameString.ReplaceString, ""))]);
 				return;
 			case ButtonTypes.Tag_ProjectTag:
 				EmitSignal(SignalName.AddTag, [new TagWheelTagResult(new MsbtTagElementProjectTag(TagNameProjectIcon.ShineIconCurrentWorld))]);

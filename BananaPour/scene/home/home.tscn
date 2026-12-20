@@ -137,6 +137,7 @@ icon = ExtResource("10_2icam")
 script = ExtResource("9_eqwqn")
 ToolScene = ExtResource("9_l2bha")
 ToolDestination = NodePath("../../../../../ToolContent")
+RequiredFeature = 1
 
 [node name="Button_ToolWorld" type="Button" parent="Layout/ToolList/Scroll/ScrollContent/List" unique_id=1957102933 node_paths=PackedStringArray("ToolDestination")]
 layout_mode = 2
@@ -149,6 +150,7 @@ icon = ExtResource("11_t88ee")
 script = ExtResource("9_eqwqn")
 ToolScene = ExtResource("6_ps61c")
 ToolDestination = NodePath("../../../../../ToolContent")
+RequiredFeature = 2
 
 [node name="Button_ToolProject" type="Button" parent="Layout/ToolList/Scroll/ScrollContent/List" unique_id=2079517202 node_paths=PackedStringArray("ToolDestination")]
 layout_mode = 2

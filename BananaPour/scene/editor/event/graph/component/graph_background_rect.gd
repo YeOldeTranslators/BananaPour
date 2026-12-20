@@ -4,8 +4,8 @@ extends ColorRect
 
 var initial_dot_size: Vector2 = Vector2.ONE * 45.0
 
-const disable_key: String = "moonflow/event_graph/disable_background"
-const parallax_key: String = "moonflow/event_graph/is_parallax_background"
+const disable_key: String = "bananapour/event_graph/disable_background"
+const parallax_key: String = "bananapour/event_graph/is_parallax_background"
 
 func _enter_tree() -> void:
 	if EngineSettings.get_setting(disable_key, false):

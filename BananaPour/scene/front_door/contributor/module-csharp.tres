@@ -6,9 +6,9 @@
 
 [sub_resource type="Resource" id="Resource_hvqrg"]
 script = ExtResource("2_lax34")
-author = "Venomalia"
-name = "AuroraLib.Compression"
-url = "https://github.com/Venomalia/AuroraLib.Compression"
+author = "oleg-st"
+name = "ZstdSharp"
+url = "https://github.com/oleg-st/ZstdSharp"
 
 [sub_resource type="Resource" id="Resource_ve3wk"]
 script = ExtResource("2_lax34")

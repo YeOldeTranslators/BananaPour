@@ -5,8 +5,6 @@ using System.Text.Json;
 using System.Linq;
 using Godot;
 
-using AuroraLib.Compression.Algorithms;
-
 using Nindot;
 
 namespace BananaPour.Project;
@@ -37,8 +35,6 @@ public abstract class ProjectFileFormatBase<T> where T : IProjectFileFormatDataR
             __magic = value;
         }
     }
-
-    private readonly NindotYaz0 Yaz0Instance = new();
 
     protected readonly JsonSerializerOptions JsonConfig = new();
 
@@ -84,7 +80,7 @@ public abstract class ProjectFileFormatBase<T> where T : IProjectFileFormatDataR
         if (Encoding.UTF8.GetString(buffer.AsSpan()[..MAGIC_LENGTH]) != MagicSignature)
             throw new Exception("Invalid file magic signature!");
 
-        buffer = Yaz0Instance.Decompress(buffer.AsSpan()[MAGIC_LENGTH..]);
+        buffer = NindotZstd.Decompress(buffer.AsSpan()[MAGIC_LENGTH..]);
 
         Data = JsonSerializer.Deserialize<T>(Encoding.UTF8.GetString(buffer), JsonConfig);
         IsReadFromDisk = true;
@@ -111,7 +107,7 @@ public abstract class ProjectFileFormatBase<T> where T : IProjectFileFormatDataR
 
         // Create bytecode version of magic signature and compress data
         var sig = Encoding.UTF8.GetBytes(MagicSignature);
-        var compressionResult = Yaz0Instance.Compress(bytes).ToArray();
+        var compressionResult = NindotZstd.Compress(bytes);
         
         // Write signature and compressed data to file
         var output = sig.Concat(compressionResult).ToArray();

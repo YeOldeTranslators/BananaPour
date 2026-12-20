@@ -34,6 +34,12 @@ public class MsbtTagElementString : MsbtTagElementWithTextData
         if (replacementKey.Length != 0)
             ReplacementKey = replacementKey;
     }
+    public MsbtTagElementString(TagNameString tagName, string replacementKey)
+        : base((ushort)TagGroup.String, (ushort)tagName)
+    {
+        if (replacementKey.Length != 0)
+            ReplacementKey = replacementKey;
+    }
     public MsbtTagElementString(MsbpFile project, string tagName)
         : base((ushort)TagGroup.String, 0)
     {

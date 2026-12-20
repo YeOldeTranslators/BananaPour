@@ -1,0 +1,14 @@
+[remap]
+
+importer="bananapour.bpgraph"
+type="Resource"
+uid="uid://bptjlhmn7dhyy"
+path="res://.godot/imported/27D0ABA7E30DB430164BB6E44F4F89B2.bpgraph-c62aec55e9bdb38e934c26b6c8dba2f9.res"
+
+[deps]
+
+source_file="res://scene/editor/event/meta/embed/27D0ABA7E30DB430164BB6E44F4F89B2.bpgraph"
+dest_files=["res://.godot/imported/27D0ABA7E30DB430164BB6E44F4F89B2.bpgraph-c62aec55e9bdb38e934c26b6c8dba2f9.res"]
+
+[params]
+

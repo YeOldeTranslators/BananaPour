@@ -14,7 +14,7 @@ func _enter_tree() -> void:
 		cfg.load(path)
 	
 	# Setup translation server
-	TranslationServer.set_locale(get_setting("moonflow/general/locale", "en"))
+	TranslationServer.set_locale(get_setting("bananapour/general/locale", "en"))
 
 func _exit_tree() -> void:
 	save()
@@ -61,7 +61,7 @@ func _taskbar_size_modified() -> void:
 #region Utility
 
 func get_wiki() -> String:
-	var is_local: bool = get_setting("moonflow/wiki/is_use_local", true)
+	var is_local: bool = get_setting("bananapour/wiki/is_use_local", true)
 	
 	if is_local:
 		return get_wiki_local()
@@ -69,11 +69,11 @@ func get_wiki() -> String:
 		return get_wiki_remote()
 
 func get_wiki_local() -> String:
-	return get_setting("moonflow/wiki/local_source",
+	return get_setting("bananapour/wiki/local_source",
 		"res://docs/")
 
 func get_wiki_remote() -> String:
-	return get_setting("moonflow/wiki/remote_source",
-		"https://github.com/Amethyst-szs/MoonFlow/tree/stable/docs/")
+	return get_setting("bananapour/wiki/remote_source",
+		"https://github.com/Amethyst-szs/BananaPour/tree/stable/BananaPour/docs/")
 
 #endregion

@@ -70,7 +70,7 @@ public partial class Map2dViewer : AppScene
                 Texture = MapIcon,
 				ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
 				CustomMinimumSize = new Godot.Vector2(16, 16),
-				TooltipText = shine.LookupDisplayName(ProjectManager.GetMSBTArchives()?.StageMessage)?.GetRawText() + "\n" + t.ToString() + "\n" + m.ToString(),
+				TooltipText = shine.LookupDisplayName(ProjectManager.GetMSBTArchives()?.MessageArchive)?.GetRawText() + "\n" + t.ToString() + "\n" + m.ToString(),
             };
 
             TextureMap.AddChild(ico);

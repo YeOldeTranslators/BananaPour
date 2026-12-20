@@ -40,6 +40,6 @@ When editing a text file in BananaPour, you aren't actually editing *a* text fil
 The complexity of this task is what influenced the project structure of BananaPour. In order to accurately store the translation data across all these languages, projects allow creating metadata files to track additional information.
 
 ## Metadata
-Each language gets a `.mfmeta` file added to its message data. These files are automatically generated and read by BananaPour and store additional information. The primary (but not only) purpose of these files is to track the [language syncing toggle](translations.md), controlling how data is copied between each language's instance the requested file.
+Each language gets a `.bpmeta` file added to its message data. These files are automatically generated and read by BananaPour and store additional information. The primary (but not only) purpose of these files is to track the [language syncing toggle](translations.md), controlling how data is copied between each language's instance the requested file.
 
 Metadata can be safely excluded from release builds, but *not* source control. This data is not meant to be temporary, and should be saved with all other mod files. Despite not being required for release builds, it is strongly recommended to include them to ensure that users can have an easier experience working with your released project in the BananaPour editor.

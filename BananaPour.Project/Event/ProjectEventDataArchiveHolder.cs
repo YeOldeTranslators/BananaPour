@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using Godot;
 
-using AuroraLib.Compression.Algorithms;
 
 using Nindot;
 using Nindot.Al.EventFlow;
@@ -84,9 +83,7 @@ public class ProjectEventDataArchiveHolder
 
         // Create new empty sarc and write to disk
         var sarc = new SarcLibrary.Sarc();
-        var yaz0 = new NindotYaz0();
-        
-        SarcFile.WriteArchive(sarc, yaz0, targetPath);
+        SarcFile.WriteArchive(sarc, targetPath);
 
         RefreshArchiveList();
         return true;
@@ -121,7 +118,7 @@ public class ProjectEventDataArchiveHolder
 
         File.Copy(sourcePath, targetPath);
 
-        // Attempt to copy each byml's mfgraph metadata file
+        // Attempt to copy each byml's graph metadata file
         foreach (var file in source.Content)
         {
             var metaSource = GraphMetadataFile.GetPath(source.Name, file.Key, projectPath);
@@ -149,7 +146,7 @@ public class ProjectEventDataArchiveHolder
 
         arcTarget.WriteArchive();
 
-        // Duplicate mfgraph file
+        // Duplicate graph metadata file
         var sourceHash = GraphMetadataFile.CalcNameHash(arcSource.Name, source);
         var sourceMetaPath = GraphMetadataFile.GetPath(arcSource.Name, source, projectPath);
 
@@ -189,7 +186,7 @@ public class ProjectEventDataArchiveHolder
         if (!File.Exists(arc.FilePath))
             return false;
 
-        // Delete all mfgraph metadata files linked to archive
+        // Delete all graph metadata files linked to archive
         foreach (var file in arc.Content.Keys)
         {
             var path = GraphMetadataFile.GetPath(arc.Name, file, projectPath);

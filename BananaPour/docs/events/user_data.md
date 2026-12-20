@@ -3,7 +3,7 @@ tags:
   - event_graph
 ---
 # Event Nodes - User Data
-Every node in your event flowchart can have additional data tied to it, called User Data. This data is stored in your graph's `.mfgraph` metadata, which means that it doesn't add any additional data to your actual event archives. However, it can be a super helpful tool to help organize and clearly communicate what your event graphs are doing.
+Every node in your event flowchart can have additional data tied to it, called User Data. This data is stored in your graph's `.bpgraph` metadata, which means that it doesn't add any additional data to your actual event archives. However, it can be a super helpful tool to help organize and clearly communicate what your event graphs are doing.
 
 To access a node's user data, press the small bubble located on the bottom-right corner of each node.
 

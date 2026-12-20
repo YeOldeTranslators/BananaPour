@@ -23,7 +23,7 @@ func _append_git_info() -> void:
 
 func _append_compile_info() -> void:
 	var n: String = ProjectSettings.get_setting("application/config/name", "MoonFlow")
-	var repo: String = ProjectSettings.get_setting("moonflow/wiki/home_repository", "https://github.com/Amethyst-szs/MoonFlow")
+	var repo: String = ProjectSettings.get_setting("bananapour/wiki/home_repository", "https://github.com/Amethyst-szs/BananaPour")
 	
 	var content := "%s (%s)" % [n, DisplayServer.get_name()]
 	if OS.is_debug_build(): content += " DEBUG"

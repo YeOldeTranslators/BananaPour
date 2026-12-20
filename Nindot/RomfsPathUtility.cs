@@ -9,6 +9,14 @@ namespace Nindot;
 
 public static class RomfsPathUtility
 {
+
+    public const string MessageArchiveDirectory = "Mals/";
+
+    public static string GetMessageArchiveName(string language, RomfsVersion version)
+    {
+        return language + ".Product." + (int)version + SarcArchiveName.ArchiveExtension;
+    }
+
     public static bool ValidateAndUpdatePath(ref string path, out RomfsVersion version)
     {
         // Setup default version value
@@ -69,7 +77,7 @@ public static class RomfsPathUtility
     {
         hash = null;
 
-        var filePath = path + "Mals/USen.Product.100.sarc.zs";
+        var filePath = path + MessageArchiveDirectory + GetMessageArchiveName("USen", RomfsVersion.v100);
         if (!File.Exists(filePath))
             return;
 

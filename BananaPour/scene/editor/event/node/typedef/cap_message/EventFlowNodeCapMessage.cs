@@ -32,7 +32,7 @@ public partial class EventFlowNodeCapMessage : EventFlowNodeMessageTalk
 	{
 		var popup = SceneCreator<PopupMsbtSelectEntryOnlyLabel>.Create();
 
-		popup.Archive = Project.Cache.ProjectLabelCache.ArchiveType.SYSTEM;
+		popup.Archive = Project.Cache.ProjectLabelCache.ArchiveType.MAINARCHIVE;
 		popup.File = "CapMessage.msbt";
 
 		GetTree().CurrentScene.AddChild(popup);

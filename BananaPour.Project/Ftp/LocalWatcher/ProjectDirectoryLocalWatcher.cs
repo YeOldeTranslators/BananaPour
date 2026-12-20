@@ -12,9 +12,9 @@ internal class ProjectDirectoryLocalWatcher
     private FileSystemWatcher Watcher = null;
 
     private static readonly string[] BlacklistFileTypes = [
-        ".mfproj",
-        ".mfmeta",
-        ".mfgraph",
+        ".bpproj",
+        ".bpmeta",
+        ".bpgraph",
 
         "_d", // All BananaPour debug file extensions end with an "_d" suffix
     ];

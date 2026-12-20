@@ -15,7 +15,7 @@ namespace BananaPour.Project;
 public static partial class ProjectManager
 {
     private static ProjectState Project = null;
-    private const string ProjectFileName = ".mfproj";
+    private const string ProjectFileName = ".bpproj";
 
     public const string TEMPORARY_PROJECT_PATH = "user://__TMP_EXPLORE__/";
 

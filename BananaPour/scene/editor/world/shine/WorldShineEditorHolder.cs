@@ -84,7 +84,7 @@ public partial class WorldShineEditorHolder : PanelContainer
 		IconGrand.Visible = shine.IsGrand;
 
 		// Setup display name buttons
-		var msbtHolder = ProjectManager.GetMSBTArchives()?.StageMessage
+		var msbtHolder = ProjectManager.GetMSBTArchives()?.MessageArchive
 		?? throw new NullReferenceException("Could not access msbt archives!");
 
 		if (displayName != null)
@@ -150,7 +150,7 @@ public partial class WorldShineEditorHolder : PanelContainer
 
 	private void OnVisibilityChanged()
 	{
-		var stageMessage = ProjectManager.GetMSBTArchives()?.StageMessage;
+		var stageMessage = ProjectManager.GetMSBTArchives()?.MessageArchive;
 		if (stageMessage == null)
 			return;
 
@@ -191,7 +191,7 @@ public partial class WorldShineEditorHolder : PanelContainer
 
 	public void OnEditorModifiedContent()
 	{
-		var stageMessage = ProjectManager.GetMSBTArchives()?.StageMessage
+		var stageMessage = ProjectManager.GetMSBTArchives()?.MessageArchive
 		?? throw new NullReferenceException("Could not get StageMessage!");
 
 		var display = Shine.LookupDisplayName(stageMessage);

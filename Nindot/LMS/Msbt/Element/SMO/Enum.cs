@@ -63,6 +63,21 @@ public enum TagNameTextAnim : ushort
     Beat = 4,
 };
 
+// Read out of the String group of Odyssey's ProjectData.msbp. Bananza ships no tag tables in its
+// own MSBP, so the ids a tag needs have to live in the code rather than be looked up at runtime.
+public enum TagNameString : ushort
+{
+    ReplaceString = 0,
+    UserName = 1,
+    AmiiboName = 2,
+    ReplaceStringCostume = 3,
+    ReplaceStringMoon = 4,
+    ReplaceStringMinigameRankTitle = 5,
+    ReplaceStringAmiiboCostumeCloth = 6,
+    ReplaceStringAmiiboCostumeCap = 7,
+    ReplaceStringAchievementName = 8,
+};
+
 public enum TagNameProjectIcon : ushort
 {
     ShineIconCurrentWorld = 0x0,

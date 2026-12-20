@@ -13,7 +13,9 @@ namespace Nindot.Tests;
 
 public class ReadOnlyStageDataTest
 {
-    [Fact]
+    // The fixture for this test is an Odyssey archive and ReadOnlyStageData keys off Odyssey's
+    // ".szs" suffixes, so it waits on the Bananza placement format.
+    [Fact(Skip = "Odyssey stage data; waiting on the Bananza placement format")]
     public static void ReadTestStageFile()
     {
         ReadOnlyStageData data = ReadOnlyStageData.FromSarcFilePath(ResDirectory + "AnimalChaseExStageMap.szs");

@@ -13,6 +13,7 @@ using BananaPour.Scene.EditorMsbt;
 using BananaPour.Project.Database;
 
 using ByteSizeLib;
+using FluentFTP.Helpers;
 
 namespace BananaPour.Scene.Home;
 
@@ -75,11 +76,30 @@ public partial class TabMsbt : HSplitContainer
 
 		// Clear archive list
 		FileListArchives.QueueFreeAllChildren();
+		
+		var folderContents = new Dictionary<string, List<string>>(); {};
+		
+		var topFolders = archives.MessageArchive.Content.Keys
+			.Select(path => path.Split(new[] { '/', '\\' }, StringSplitOptions.RemoveEmptyEntries)[0])
+			.Distinct();
 
-		// Setup archive menus
-		CreateArchiveDropdown(archives.SystemMessage);
-		CreateStageMessageDropdown(archives.StageMessage);
-		CreateArchiveDropdown(archives.LayoutMessage);
+		foreach (string folder in topFolders)
+		{
+			if (folder != "project.msbp") folderContents[folder] = new List<string>();
+		}
+
+		foreach (var key in archives.MessageArchive.Content.Keys) 
+		{
+			if (key != "project.msbp") folderContents[key.Split(new[] { '/', '\\' }, StringSplitOptions.RemoveEmptyEntries)[0]].Add(key);
+		}
+
+		foreach (var folder in folderContents)
+		{
+			CreateFolderDropdown(folder.Value, folder.Key, archives.MessageArchive, FileListArchives);
+		}
+		// Setup archive menu, one archive per language now instead of three
+		//CreateArchiveDropdown(archives.MessageArchive);
+		
 
 		// Set initial selection
 		var first = FileListArchives.FindChildByType<Button>((node) => !node.HasMeta("dropdown_button"));
@@ -110,12 +130,13 @@ public partial class TabMsbt : HSplitContainer
 	private void CreateArchiveDropdown(SarcFile file)
 	{
 		// Create container
-		var name = file.Name.RemoveFileExtension();
+		var name = SarcArchiveName.Trim(file.Name);
 		CreateDropdown(FileListArchives, name, out VBoxContainer box, out Button dropdown);
 
 		// Sort and add file keys as buttons
 		string[] keys = [.. file.Content.Keys];
 		Array.Sort(keys);
+		
 
 		bool isAnyFilesAdded = false;
 		foreach (var key in keys)
@@ -127,11 +148,121 @@ public partial class TabMsbt : HSplitContainer
 			box.QueueFree();
 		}
 	}
+	
+	private static string GetSegment(string path, int index)
+	{
+		var parts = path.Split(new[] { '/', '\\' }, StringSplitOptions.RemoveEmptyEntries);
+		return index < parts.Length ? parts[index] : null;
+	}
+
+	private void CreateFolderDropdown(List<string> folderInternals, string folderName, SarcFile sarcFile, Control parent)
+	{
+		//GD.Print(folderName);
+		// Create container
+		CreateDropdown(parent, folderName, out VBoxContainer box, out Button dropdown);
+
+		// Sort and add file keys as buttons
+		// TODO: ADD ALPHABETICAL NORTH/LATIN AMERICAN SORTING
+		//Array.Sort(keys);
+		var folderContents = new Dictionary<string, List<string>>(); {};
+		
+		var topFolders = folderInternals
+			.Select(path => GetSegment(path, 1))
+			.Distinct();
+
+		foreach (string folder in topFolders)
+		{
+			if (!folder.Contains(".msbt")) folderContents[folder] = new List<string>();
+		}
+
+		foreach (var key in folderInternals) 
+		{
+			if (!GetSegment(key, 1).Contains(".msbt")) folderContents[GetSegment(key, 1)].Add(key);
+		}
+
+		foreach (var folder in folderContents)
+		{
+			CreateDropdown(box, folder.Key, out VBoxContainer box1, out Button dropdown1);
+			
+			//Basically, as a little bit of a cheat, only one area of folders has 4 subfolders (The Glossary/LevelMsg/Develop/[Stage Name] ones) so if we split it again but check for 3 and it works we just skip Develop and instead just put the stage name there
+			var folderContentsLvlMsg = new Dictionary<string, List<string>>(); {};
+		
+			var topFoldersLvlMsg = folder.Value
+				.Select(path => GetSegment(path, 3))
+				.Where(s => s != null)
+				.Distinct();
+
+			foreach (string folderLvlMsg in topFoldersLvlMsg)
+			{
+				if (!folderLvlMsg.Contains(".msbt") && !folderLvlMsg.IsBlank()) folderContentsLvlMsg[folderLvlMsg] = new List<string>();
+			}
+
+			foreach (var keyLvlMsg in folder.Value)
+			{
+				string seg = GetSegment(keyLvlMsg, 3);
+				if (seg == null) continue;
+				if (!seg.Contains(".msbt") && !seg.IsBlank())
+					folderContentsLvlMsg[seg].Add(keyLvlMsg);
+			}
+
+			bool isAnyFilesAdded1 = false;
+			foreach (var folderLvlMsg in folderContentsLvlMsg)
+			{
+				CreateDropdown(box1, folderLvlMsg.Key, out VBoxContainer boxLvlMsg, out Button dropdownLvlMsg);
+
+				bool isAnyFilesAddedLvlMsg = false;
+				foreach (var key in folderLvlMsg.Value)
+					isAnyFilesAddedLvlMsg |= TryCreateFolderedButton(sarcFile, key, boxLvlMsg);
+
+				if (!isAnyFilesAddedLvlMsg)
+				{
+					dropdownLvlMsg.QueueFree();
+					boxLvlMsg.QueueFree();
+				}
+
+				isAnyFilesAdded1 |= isAnyFilesAddedLvlMsg;
+			}
+
+			
+			
+			if (!isAnyFilesAdded1)
+			{
+				dropdown1.QueueFree();
+				box1.QueueFree();
+			}
+		}
+
+		bool isAnyFilesAdded = false;
+		foreach (var key in folderInternals)
+		{
+			if (folderContents.ContainsKey(key) || folderContents.Values.Any(arr => arr != null && arr.Contains(key)))
+			{
+				GD.Print("Skipped: " + key);
+			}
+			else
+			{
+				isAnyFilesAdded |= TryCreateFolderedButton(sarcFile, key, box);
+			}
+		}
+
+		if (!isAnyFilesAdded)
+		{
+			dropdown.QueueFree();
+			box.QueueFree();
+		}
+	}
 
 	private void CreateStageMessageDropdown(SarcFile file)
 	{
+		// Grouping stage files by world needs the world database, so list them flat without it
+		if (!PortStatus.IsAvailable(PortedFeature.WorldDatabase))
+		{
+			CreateArchiveDropdown(file);
+			return;
+		}
+
 		// Create container
-		var arcName = file.Name.RemoveFileExtension();
+		var arcName = SarcArchiveName.Trim(file.Name);
 		CreateDropdown(FileListArchives, arcName, out VBoxContainer box, out Button dropdown);
 
 		// Get lookup database
@@ -143,7 +274,7 @@ public partial class TabMsbt : HSplitContainer
 		foreach (var world in db.WorldList)
 			isAnyWorldHaveContent |= TryCreateWorldDropdown(file, world, box);
 
-		// Create a container for every stage that doesn't an assigned world
+		// Create a container for every stage that doesn't have an assigned world
 		isAnyWorldHaveContent |= TryCreateNoAssignedWorldDropdown(file, box);
 
 		// If absolutely no content was created, free container and dropdown
@@ -256,6 +387,25 @@ public partial class TabMsbt : HSplitContainer
 
 		box.AddChild(button);
 		return true;
+	}	
+	private bool TryCreateFolderedButton(SarcFile file, string key, Container box, WorldInfo world = null)
+	{
+		// Check if the default language's metadata has an epoch timestamp
+		var metaDefaultLang = ProjectManager.GetMSBTMetaHolder();
+		bool isDefaultLangAtEpoch = metaDefaultLang.IsLastModifiedTimeAtEpoch(file, key);
+
+		if (IsEnableTranslationFeatures && isDefaultLangAtEpoch)
+			return false;
+
+		var button = new MsbtFileListButton();
+		button.InitFolderedButton(file, key, box, world, GetActiveLanguage());
+
+		// These signals are automatically disconnected on free by DoublePressButton gdscript code
+		button.Connect(BaseButton.SignalName.Pressed, Callable.From(new Action(() => OnFilePressed(file, key, button))));
+		button.Connect(MsbtFileListButton.SignalName.DoublePressed, Callable.From(OnFooterOpenFilePressed));
+
+		box.AddChild(button);
+		return true;
 	}
 
 	#endregion
@@ -301,7 +451,7 @@ public partial class TabMsbt : HSplitContainer
 		GetNode<Label>("%Label_EntryCount").Text = SelectedFile.GetEntryCount().ToString();
 
 		var usage = archive.Name;
-		if (archive.Name == "StageMessage.szs")
+		if (archive.Name == "StageMessage.szs" && PortStatus.IsAvailable(PortedFeature.WorldDatabase))
 		{
 			var world = ProjectManager.GetDB().GetWorldInfoByStageName(key);
 			if (world != null)

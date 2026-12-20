@@ -89,12 +89,9 @@ public partial class PopupMsbtSelectEntry : PopupMsbtLookupBase
 	{
 		List<ProjectLabelCache.LabelLookupResult> results = [];
 
-		if (IsSystemMessage)
-			results.AddRange(cache.LookupLabel(ProjectLabelCache.ArchiveType.SYSTEM, term));
-		if (IsStageMessage)
-			results.AddRange(cache.LookupLabel(ProjectLabelCache.ArchiveType.STAGE, term));
-		if (IsLayoutMessage)
-			results.AddRange(cache.LookupLabel(ProjectLabelCache.ArchiveType.LAYOUT, term));
+		// The three sources are one archive now, so the flags only decide whether to search at all
+		if (IsSystemMessage || IsStageMessage || IsLayoutMessage)
+			results.AddRange(cache.LookupLabel(ProjectLabelCache.ArchiveType.MAINARCHIVE, term));
 
 		return results;
 	}

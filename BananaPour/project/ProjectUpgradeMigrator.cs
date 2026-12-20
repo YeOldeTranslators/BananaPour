@@ -16,6 +16,9 @@ public static class ProjectUpgradeMigrator
     [ProjectUpgradeMigrationMethod(1787624238)]
     public static void FixShineInfoFromBeforeObjectNameAndIsShopProperty(ProjectState state)
     {
+        if (!PortStatus.IsAvailable(PortedFeature.WorldDatabase))
+            return;
+
         // A list of the shine UIDs that are used for the shop moons and a hash code
         // that will only match if the shine is unmodified from the base game
         Dictionary<int, uint> UidToHashTable = new() {

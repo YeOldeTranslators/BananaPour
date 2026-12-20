@@ -4534,6 +4534,53 @@ msgstr "View code patch information with the in-app documentation"
 msgid "HOME_TAB_PROJECT_EXTENSION_INFO_ONLINE_TOOLTIP"
 msgstr "View code patch information with the online documentation"
 
+#: scene/common/port/feature_unavailable.tscn
+msgid "PORT_UNAVAILABLE_TITLE"
+msgstr "Not ported yet"
+
+#: scene/common/port/feature_unavailable.tscn
+msgid "PORT_UNAVAILABLE_BODY"
+msgstr ""
+"Nothing has been removed. The editor is still in the project and comes back "
+"as soon as its feature is switched on in PortStatus."
+
+msgid "PORT_UNAVAILABLE_TOOLTIP"
+msgstr "Not ported to Donkey Kong Bananza yet"
+
+msgid "PORT_FEATURE_EVENT_FLOW"
+msgstr "Event Graph editor"
+
+msgid "PORT_FEATURE_EVENT_FLOW_REASON"
+msgstr ""
+"Odyssey keeps event flows as BYML inside EventData archives. Bananza ships "
+"them as BFEVFL under Event/EventFlow, which the current reader cannot parse."
+
+msgid "PORT_FEATURE_WORLD_DATABASE"
+msgstr "Kingdom editor"
+
+msgid "PORT_FEATURE_WORLD_DATABASE_REASON"
+msgstr ""
+"The kingdom, shine and item lists under SystemData are not in Bananza. Its "
+"layers, Bananamonds and fossils live in Level, LevelInfo and "
+"BananamondInfoList instead, shaped differently enough that the database "
+"holder cannot read them."
+
+msgid "PORT_FEATURE_MAP_TEXTURES"
+msgstr "2D kingdom maps"
+
+msgid "PORT_FEATURE_MAP_TEXTURES_REASON"
+msgstr ""
+"Bananza ships no Texture2dMap archive. Its map is assembled at runtime from "
+"layout files and the camera fields carried by each layer."
+
+msgid "PORT_FEATURE_MESSAGE_TAG_LIBRARY"
+msgstr "Message tag library"
+
+msgid "PORT_FEATURE_MESSAGE_TAG_LIBRARY_REASON"
+msgstr ""
+"Bananza's project.msbp carries only the colour blocks, so the tag group, tag "
+"and tag parameter tables this viewer lists are not in the file."
+
 msgid "MoonFlow"
 msgstr "MoonFlow"
 

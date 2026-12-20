@@ -55,7 +55,7 @@ The default language is the language your project will be developed on. Changing
 ## Conclusion
 Once everything is set up, you can hit the go-ahead! Your project will be created and you can start using BananaPour on a brand new blank project or modifying pre-existing modded files in the new tool!
 
-The project creation process will create `.mfproj`, `.mfmeta`, and `.mfgraph` files in your project. These are not directly read by Super Mario Odyssey at any point, so they can safely be removed from published builds. However, they are designed to stay quite small and out of the way. It is highly recommended to include these in shipped releases. These files are used by BananaPour to keep track of lots of important extra information about your project, so keep them close and make sure your source control backs them up!
+The project creation process will create `.bpproj`, `.bpmeta`, and `.bpgraph` files in your project. These are not directly read by Super Mario Odyssey at any point, so they can safely be removed from published builds. However, they are designed to stay quite small and out of the way. It is highly recommended to include these in shipped releases. These files are used by BananaPour to keep track of lots of important extra information about your project, so keep them close and make sure your source control backs them up!
 
 And with that, you've got BananaPour set up and ready to roll! Check out the intro guides to whichever editor catches your eye below.
 

@@ -20,9 +20,7 @@ public class ProjectLabelCache(ProjectLanguageHolder archives)
 
     public enum ArchiveType
     {
-        SYSTEM,
-        STAGE,
-        LAYOUT,
+        MAINARCHIVE,
     }
 
     #region Cache Accessor
@@ -63,9 +61,7 @@ public class ProjectLabelCache(ProjectLanguageHolder archives)
     public List<LabelLookupResult> LookupLabelAllArc(string label)
     {
         var list = new List<LabelLookupResult>();
-        list.AddRange(LookupLabel(ArchiveType.SYSTEM, label));
-        list.AddRange(LookupLabel(ArchiveType.STAGE, label));
-        list.AddRange(LookupLabel(ArchiveType.LAYOUT, label));
+        list.AddRange(LookupLabel(ArchiveType.MAINARCHIVE, label));
         return list;
     }
 
@@ -145,9 +141,7 @@ public class ProjectLabelCache(ProjectLanguageHolder archives)
     {
         return e.Archive switch
         {
-            ArchiveType.SYSTEM => "SystemMessage.szs",
-            ArchiveType.STAGE => "StageMessage.szs",
-            ArchiveType.LAYOUT => "LayoutMessage.szs",
+            ArchiveType.MAINARCHIVE => "doesntmatter",
             _ => throw new Exception("Invalid ArchiveType enum value"),
         };
     }
@@ -161,9 +155,7 @@ public class ProjectLabelCache(ProjectLanguageHolder archives)
         UnsortedLabelList.Clear();
 
         // Update each archive's cache
-        UpdateArchiveCache(ArchiveType.SYSTEM);
-        UpdateArchiveCache(ArchiveType.STAGE);
-        UpdateArchiveCache(ArchiveType.LAYOUT);
+        UpdateArchiveCache(ArchiveType.MAINARCHIVE);
     }
 
     private void UpdateArchiveCache(ArchiveType arcType)
@@ -171,9 +163,7 @@ public class ProjectLabelCache(ProjectLanguageHolder archives)
         // Fetch SarcFile
         SarcFile arc = arcType switch
         {
-            ArchiveType.SYSTEM => Archives.SystemMessage,
-            ArchiveType.STAGE => Archives.StageMessage,
-            ArchiveType.LAYOUT => Archives.LayoutMessage,
+            ArchiveType.MAINARCHIVE => Archives.MessageArchive,
             _ => throw new UnreachableException(),
         };
 
@@ -185,6 +175,9 @@ public class ProjectLabelCache(ProjectLanguageHolder archives)
 
         foreach (var name in nameList)
         {
+            
+            if (!name.EndsWith(".msbt"))
+                continue;
             // Ensure last modified time in metadata
             meta.GetLastModifiedTime(arc, name);
 

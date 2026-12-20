@@ -37,7 +37,7 @@ public static class Map2dRenderUtility
 
             // Write tooltip text if not already written
             if (icon.TooltipText == string.Empty)
-                icon.TooltipText = shine.LookupDisplayName(ProjectManager.GetMSBTArchives()?.StageMessage)?.GetRawText();
+                icon.TooltipText = shine.LookupDisplayName(ProjectManager.GetMSBTArchives()?.MessageArchive)?.GetRawText();
 
             // Convert world position to screen position
             PositionMapIcon(map, mapSize, icon, shine.Trans);

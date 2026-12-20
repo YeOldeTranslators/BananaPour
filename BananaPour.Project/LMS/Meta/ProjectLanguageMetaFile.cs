@@ -13,6 +13,8 @@ namespace BananaPour.Project;
 
 public class ProjectLanguageMetaFile(string path) : ProjectFileFormatBase<ProjectLanguageMetaBucketCommon>("LANG", path)
 {
+    public const string FileExtension = ".bpmeta";
+
     protected override bool TryGetWriteData(out dynamic data)
     {
         data = Data.Copy();

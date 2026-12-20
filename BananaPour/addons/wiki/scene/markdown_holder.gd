@@ -9,10 +9,10 @@ var local_path: String:
 	get: return resource_path.trim_prefix(local_path_base)
 
 var local_path_base: String:
-	get: return EngineSettings.get_setting("moonflow/wiki/local_source", "")
+	get: return EngineSettings.get_setting("bananapour/wiki/local_source", "")
 
 static var remote_prefix: String = EngineSettings.get_setting(
-	"moonflow/wiki/remote_source", ""
+	"bananapour/wiki/remote_source", ""
 )
 
 signal hyperlink_changed_resource(path: String)

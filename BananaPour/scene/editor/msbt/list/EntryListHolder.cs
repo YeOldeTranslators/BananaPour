@@ -49,6 +49,8 @@ public partial class EntryListHolder : VBoxContainer
 			SizeFlagsVertical = SizeFlags.ExpandFill,
 		};
 
+
+
 		scroll.SetScript(SmoothScroll);
 		scroll.Set("drag_with_mouse", false);
 		scroll.Set("follow_focus_margin", 140);

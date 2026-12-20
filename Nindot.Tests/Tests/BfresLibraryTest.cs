@@ -12,7 +12,7 @@ public class BfresLibraryTests
     [Fact]
     public static void TestTextureBntx()
     {
-        var sarc = SarcFile.FromFilePath(ResDirectory + "TextureTest.szs");
+        var sarc = SarcFile.FromFilePath(ResDirectory + "TextureTest" + SarcArchiveName.ArchiveExtension);
         Assert.Contains("TextureTest.bfres", sarc.Content);
 
         using MemoryStream stream = new([.. sarc.Content["TextureTest.bfres"]]);

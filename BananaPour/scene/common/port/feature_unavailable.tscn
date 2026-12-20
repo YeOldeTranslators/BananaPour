@@ -1,0 +1,66 @@
+[gd_scene load_steps=5 format=3 uid="uid://ctnx1mwyqe5p7"]
+
+[ext_resource type="Script" uid="uid://b8qkr2wnpf4vd" path="res://scene/common/port/FeatureUnavailable.cs" id="1_pt0rt"]
+[ext_resource type="FontFile" uid="uid://ck8hgmw2q13d2" path="res://asset/font/FontRodinEB.otf" id="2_pt0rt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("2_pt0rt")
+font_size = 26
+
+[sub_resource type="LabelSettings" id="LabelSettings_feature"]
+font = ExtResource("2_pt0rt")
+font_size = 19
+
+[node name="FeatureUnavailable" type="MarginContainer" unique_id=1472038611 node_paths=PackedStringArray("LabelFeature", "LabelReason")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+script = ExtResource("1_pt0rt")
+LabelFeature = NodePath("Layout/Label_Feature")
+LabelReason = NodePath("Layout/Label_Reason")
+
+[node name="Layout" type="VBoxContainer" parent="." unique_id=1835470264]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="Label_Title" type="Label" parent="Layout" unique_id=1127693485]
+layout_mode = 2
+mouse_filter = 1
+text = "PORT_UNAVAILABLE_TITLE"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+
+[node name="Label_Feature" type="Label" parent="Layout" unique_id=2039941702]
+modulate = Color(1, 0.85, 0.35, 1)
+layout_mode = 2
+mouse_filter = 1
+label_settings = SubResource("LabelSettings_feature")
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Layout" unique_id=682914570]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Label_Reason" type="Label" parent="Layout" unique_id=1340195733]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+mouse_filter = 1
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Label_Body" type="Label" parent="Layout" unique_id=1958362094]
+modulate = Color(1, 1, 1, 0.6)
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+mouse_filter = 1
+text = "PORT_UNAVAILABLE_BODY"
+horizontal_alignment = 1
+autowrap_mode = 3

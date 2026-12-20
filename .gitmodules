@@ -4,6 +4,3 @@
 [submodule "Module/SarcLibrary"]
 	path = Module/SarcLibrary
 	url = https://github.com/Amethyst-szs/SarcLibrary
-[submodule "Module/AuroraLib.Compression"]
-	path = Module/AuroraLib.Compression
-	url = https://github.com/Amethyst-szs/AuroraLib.Compression

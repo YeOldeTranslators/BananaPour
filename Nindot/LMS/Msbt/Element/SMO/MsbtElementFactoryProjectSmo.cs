@@ -85,18 +85,18 @@ public class MsbtElementFactoryProjectSmo : MsbtElementFactory
         // Create a tag element depending on tag group type
         return BitConverter.ToUInt16(buffer, pointer) switch
         {
-            (ushort)TagGroup.System => BuildTagElement_GroupNameSystem(buffer, ref pointer),
-            (ushort)TagGroup.Eui => BuildTagElement_GroupNamePrintControl(buffer, ref pointer),
-            (ushort)TagGroup.Number => BuildTagElement_GroupNameNumber(buffer, ref pointer),
-            (ushort)TagGroup.TextAnim => new MsbtTagElementTextAnim(ref pointer, buffer),
-            (ushort)TagGroup.String => new MsbtTagElementString(ref pointer, buffer),
-            (ushort)TagGroup.PlaySe => new MsbtTagElementVoice(ref pointer, buffer),
-            (ushort)TagGroup.ProjectTag => new MsbtTagElementProjectTag(ref pointer, buffer),
-            (ushort)TagGroup.Time => new MsbtTagElementTimeComponent(ref pointer, buffer),
-            (ushort)TagGroup.PictureFont => new MsbtTagElementPictureFont(ref pointer, buffer),
-            (ushort)TagGroup.DeviceFont => new MsbtTagElementDeviceFont(ref pointer, buffer),
-            (ushort)TagGroup.TextAlign => new MsbtTagElementTextAlign(ref pointer, buffer),
-            (ushort)TagGroup.Grammar => new MsbtTagElementGrammar(ref pointer, buffer),
+            //(ushort)TagGroup.System => BuildTagElement_GroupNameSystem(buffer, ref pointer),
+            //(ushort)TagGroup.Eui => BuildTagElement_GroupNamePrintControl(buffer, ref pointer),
+            //(ushort)TagGroup.Number => BuildTagElement_GroupNameNumber(buffer, ref pointer),
+            //(ushort)TagGroup.TextAnim => new MsbtTagElementTextAnim(ref pointer, buffer),
+            //(ushort)TagGroup.String => new MsbtTagElementString(ref pointer, buffer),
+            //(ushort)TagGroup.PlaySe => new MsbtTagElementVoice(ref pointer, buffer),
+            //(ushort)TagGroup.ProjectTag => new MsbtTagElementProjectTag(ref pointer, buffer),
+            //(ushort)TagGroup.Time => new MsbtTagElementTimeComponent(ref pointer, buffer),
+            //(ushort)TagGroup.PictureFont => new MsbtTagElementPictureFont(ref pointer, buffer),
+            //(ushort)TagGroup.DeviceFont => new MsbtTagElementDeviceFont(ref pointer, buffer),
+            //(ushort)TagGroup.TextAlign => new MsbtTagElementTextAlign(ref pointer, buffer),
+            //(ushort)TagGroup.Grammar => new MsbtTagElementGrammar(ref pointer, buffer),
             _ => new MsbtTagElementUnknown(ref pointer, buffer),
         };
     }

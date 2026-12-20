@@ -75,7 +75,7 @@ public partial class WorldEditorApp : AppScene
 	{
 		VBoxShineList.QueueFreeAllChildren();
 
-		var stageMessage = ProjectManager.GetMSBTArchives()?.StageMessage
+		var stageMessage = ProjectManager.GetMSBTArchives()?.MessageArchive
 		?? throw new NullReferenceException("Could not get StageMessage!");
 
 		foreach (var shine in World.ShineList)
@@ -184,7 +184,7 @@ public partial class WorldEditorApp : AppScene
 		var db = ProjectManager.GetDB()
 		?? throw new NullReferenceException("Could not get DB!");
 
-		var stageMessage = ProjectManager.GetMSBTArchives()?.StageMessage
+		var stageMessage = ProjectManager.GetMSBTArchives()?.MessageArchive
 		?? throw new NullReferenceException("Could not get StageMessage!");
 
 		// Create shine info

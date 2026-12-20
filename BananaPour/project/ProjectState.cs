@@ -148,10 +148,11 @@ public class ProjectState(string path, ProjectConfig config)
         var defaultLanguageArcs = MsgStudioText.DefaultLanguage;
 
         // Initilize project database holder
-        Database = new(Path, defaultLanguageArcs, loadScreen);
+        if (PortStatus.IsAvailable(PortedFeature.WorldDatabase))
+            Database = new(Path, defaultLanguageArcs, loadScreen);
 
         // Refresh MSBP database using newly loaded archives and database
-        MsgStudioProject.ReloadProjectSources(defaultLanguageArcs, Database);
+        MsgStudioProject.ReloadProjectSources(defaultLanguageArcs);
 
         // Create label cache
         loadScreen.LoadingUpdateProgress("LOAD_LABEL_CACHE");
@@ -159,7 +160,8 @@ public class ProjectState(string path, ProjectConfig config)
         MsgLabelCache.UpdateCache();
 
         // Prepare event data archive cache
-        EventArcHolder = new(Path, loadScreen);
+        if (PortStatus.IsAvailable(PortedFeature.EventFlow))
+            EventArcHolder = new(Path, loadScreen);
 
         // Complete Initilization
         var gitHash = GitInfo.GitCommitHash();

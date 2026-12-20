@@ -10,7 +10,7 @@ var _theme_dict: Dictionary[String, Shader]
 
 @export var translation_context: String
 
-const key: String = "moonflow/event_graph/background_shader"
+const key: String = "bananapour/event_graph/background_shader"
 
 func get_user_shader_choice() -> String:
 	var theme: String = EngineSettings.get_setting(key, "Default")

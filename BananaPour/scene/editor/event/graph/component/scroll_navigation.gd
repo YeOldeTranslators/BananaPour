@@ -13,11 +13,11 @@ var zoom_pivot: Vector2 = Vector2.ZERO
 @onready var parent: CanvasLayer = null
 
 @onready var zoom_factor: float = (
-	EngineSettings.get_setting("moonflow/event_graph/sensitivity_zoom", 0.1))
+	EngineSettings.get_setting("bananapour/event_graph/sensitivity_zoom", 0.1))
 
 @onready var pan_factor: Vector2 = Vector2(
-	EngineSettings.get_setting("moonflow/event_graph/sensitivity_pan_x", 1.0),
-	EngineSettings.get_setting("moonflow/event_graph/sensitivity_pan_y", 1.0))
+	EngineSettings.get_setting("bananapour/event_graph/sensitivity_pan_x", 1.0),
+	EngineSettings.get_setting("bananapour/event_graph/sensitivity_pan_y", 1.0))
 
 signal graph_offset_changed(offset: Vector2, scale: Vector2)
 
